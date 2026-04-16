@@ -21,13 +21,25 @@ class HashMap {
     };
 
     set (key, value) {
-        const index = this.hash (key);
+        const index = this.hash(key);
 
         if (!this.buckets[index]) {
             this.buckets[index] = [];
             this.buckets[index].push({key, value})
+            return;
+        }
+
+        else {
+            const bucket = this.buckets[index];
+            for (let i=0; i < bucket.length; i++) {
+                if(bucket[i].key === key) {
+                    bucket[i].value = value;
+                    return;
+                };
+            };
+            bucket.push({key, value});
         };
-    }
+    };
 
 
 };
