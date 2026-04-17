@@ -63,10 +63,86 @@ class HashMap {
         if (!bucket) return false;
 
         for (let i=0; i<bucket.length; i++) {
-            if(bucket[i].key === key) return true;
+            if (bucket[i].key === key) return true;
         };
 
         return false;
     };
+
+    remove(key) {
+        const index = this.hash(key);
+        const bucket = this.buckets[index];
+
+        if (!bucket) return false; 
+
+        for (let i=0; i<bucket.length; i++) {
+            if (bucket[i].key === key) {
+                bucket.splice(i, 1);
+                return true;
+            };
+        };
+
+        return false;
+    };
+
+    length() {
+        const buckets = this.buckets; 
+        let total = 0;
+
+        buckets.forEach((bucket) => {
+            if (!bucket) return;
+            for (let i=0; i<bucket.length; i++) {
+                total++;
+            };
+        });
+
+        return total;
+    };
+
+    clear() {
+        this.buckets = new Array(this.capacity);
+    };
+
+    keys() {
+        const buckets = this.buckets;
+        const arr = [];
+
+        buckets.forEach((bucket) => {
+            if (!bucket) return;
+            for (let i=0; i<bucket.length; i++) {
+                arr.push(bucket[i].key);
+            };
+        })
+
+        return arr;
+    };
+
+    values() {
+        const buckets = this.buckets;
+        const arr = [];
+
+        buckets.forEach((bucket) => {
+            if (!bucket) return;
+            for (let i=0; i<bucket.length; i++) {
+                arr.push(bucket[i].value);
+            };
+        })
+
+        return arr;
+    }
+
+    entries() {
+        const buckets = this.buckets;
+        const arr = [];
+
+        buckets.forEach((bucket) => {
+            if (!bucket) return;
+            for (let i=0; i<bucket.length; i++) {
+                arr.push([bucket[i].key, bucket[i].value]);
+            };
+        })
+
+        return arr;
+    }
 
 };
