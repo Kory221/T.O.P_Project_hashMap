@@ -1,4 +1,4 @@
-class HashMap {
+export class HashMap {
     constructor() {
         this.loadFactor = 0.75;
         this.capacity = 16;
@@ -25,7 +25,8 @@ class HashMap {
 
         if (!this.buckets[index]) {
             this.buckets[index] = [];
-            this.buckets[index].push({key, value})
+            this.buckets[index].push({key, value});
+            this.checkLoadFactor();
             return;
         }
 
@@ -38,6 +39,7 @@ class HashMap {
                 };
             };
             bucket.push({key, value});
+            this.checkLoadFactor();
         };
     };
 
@@ -129,7 +131,7 @@ class HashMap {
         })
 
         return arr;
-    }
+    };
 
     entries() {
         const buckets = this.buckets;
@@ -143,6 +145,23 @@ class HashMap {
         })
 
         return arr;
-    }
+    };
+
+    resize() {
+        const elements = this.entries();
+        
+        this.capacity *= 2;
+        this.buckets = new Array(this.capacity);
+
+        elements.forEach((element) => {
+            this.set(element[0], element[1]);
+        });
+    };
+
+    checkLoadFactor() {
+        if (this.capacity * this.loadFactor < this.length()) {
+            this.resize();
+        };
+    };
 
 };
